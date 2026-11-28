@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MM-MT-FO-008 - Inspección de Equipos</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <form id="inspectionForm" class="sheet">
+      <header class="doc-header">
+        <div class="doc-logo">
+          <img src="logo.png" alt="Logo SGC" />
+        </div>
+        <div class="doc-title-box">
+          <div class="doc-sgc">SISTEMA DE GESTIÓN DE CALIDAD</div>
+          <div class="doc-main-title">INSPECCIÓN DE EQUIPOS</div>
+        </div>
+        <div class="doc-meta">
+          <div>MM-MT-FO-008</div>
+          <div>Versión: 01</div>
+          <div id="docDate">2026-11-09</div>
+        </div>
+      </header>
+
+      <div class="section-banner">Información del equipo</div>
+      <div class="grid-box">
+        <div class="info-row">
+          <label class="field-label" for="nombreEquipo"
+            >Nombre del equipo:</label
+          >
+          <input type="text" id="nombreEquipo" name="nombreEquipo" />
+        </div>
+        <div class="info-row">
+          <label class="field-label" for="marca">Marca:</label>
+          <input type="text" id="marca" name="marca" />
+        </div>
+        <div class="info-row-2col">
+          <label class="field-label" for="codigoInterno">Código interno:</label>
+          <input type="text" id="codigoInterno" name="codigoInterno" />
+          <label class="field-label" for="serie">Serie:</label>
+          <input type="text" id="serie" name="serie" />
+        </div>
+        <div class="info-row">
+          <label class="field-label" for="area">Área:</label>
+          <input type="text" id="area" name="area" />
+        </div>
+      </div>
+
+      <div class="section-banner">Tipo de solicitud (marque con una x)</div>
+      <div class="grid-box">
+        <div class="checks-row">
+          <label class="check-item">
+            <input
+              type="checkbox"
+              name="tipoSolicitud"
+              value="Mantenimiento predictivo"
+            />
+            <span>Mantenimiento predictivo</span>
+          </label>
+          <label class="check-item">
+            <input
+              type="checkbox"
+              name="tipoSolicitud"
+              value="Mantenimiento preventivo"
+            />
+            <span>Mantenimiento preventivo</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" name="tipoSolicitud" value="Verificación" />
+            <span>Verificación</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="section-banner">
+        Estado inicial del equipo (marque con una x)
+      </div>
+      <div class="grid-box">
+        <div class="checks-row">
+          <label class="check-item">
+            <input type="radio" name="estadoInicial" value="Funcional" />
+            <span>Funcional</span>
+          </label>
+          <label class="check-item">
+            <input type="radio" name="estadoInicial" value="No enciende" />
+            <span>No enciende</span>
+          </label>
+          <label class="check-item">
+            <input type="radio" name="estadoInicial" value="Otro" />
+            <span>Otro. ¿Cuál?</span>
+          </label>
+          <input
+            type="text"
+            id="estadoOtroDetalle"
+            class="inline-other"
+            placeholder="Especifique..."
+          />
+        </div>
+      </div>
+
+      <div class="section-banner">
+        Verificación del equipo (marque con una x)
+      </div>
+      <div class="verification-grid" id="verificationContainer"></div>
+
+      <div
+        class="grid-box"
+        style="margin-top: 6px; border-top: 1px solid var(--border-dark)"
+      >
+        <label class="field-label" for="obsVerificacion">Observaciones:</label>
+        <textarea id="obsVerificacion" name="obsVerificacion"></textarea>
+      </div>
+
+      <div class="legend-note">
+        B: Bueno / R: Regular / M: Malo / NA: No Aplica
+      </div>
+
+      <div class="section-banner">Actividad(es) realizada(s)</div>
+      <div class="grid-box">
+        <div class="image-upload-wrapper">
+          <input
+            type="file"
+            id="inputActividades"
+            accept="image/*"
+            multiple
+            class="no-pdf"
+          />
+          <div id="previewActividades" class="preview-grid"></div>
+        </div>
+      </div>
+
+      <div class="section-banner">Detalle del diagnóstico</div>
+      <div class="grid-box">
+        <div class="image-upload-wrapper">
+          <input
+            type="file"
+            id="inputDiagnostico"
+            accept="image/*"
+            multiple
+            class="no-pdf"
+          />
+          <div id="previewDiagnostico" class="preview-grid"></div>
+        </div>
+      </div>
+
+      <div class="section-banner">Observaciones o recomendaciones</div>
+      <div class="grid-box">
+        <textarea
+          id="observacionesRecomendaciones"
+          name="observacionesRecomendaciones"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <div class="footer-meta">
+        <div class="info-row">
+          <label class="field-label" for="nombreResponsable">Nombre:</label>
+          <input
+            type="text"
+            id="nombreResponsable"
+            value="Juan Carlos Vargas"
+            readonly
+          />
+        </div>
+        <div class="info-row">
+          <label class="field-label" for="cargoResponsable">Cargo:</label>
+          <input
+            type="text"
+            id="cargoResponsable"
+            value="Coordinador de mantenimiento"
+            readonly
+          />
+        </div>
+      </div>
+    </form>
+    <br />
+    <div class="toolbar">
+      <div class="toolbar-actions">
+        <button type="button" class="btn-primary" id="btnDownloadLocalPdf">
+          Descargar PDF
+        </button>
+        <button type="button" class="btn-secondary" id="btnClearForm">
+          Limpiar formulario
+        </button>
+      </div>
+      <div id="statusMsg" class="status-msg">Listo para diligenciar.</div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
